@@ -373,6 +373,7 @@ function frame(now){
   for (let i = waves.length - 1; i >= 0; i--) {
     const w = waves[i]; w.r += 14; w.life -= .025;
     if (w.life <= 0) { waves.splice(i, 1); continue; }
+    if (w.r <= 0) continue;
     ctx.globalAlpha = w.life; ctx.strokeStyle = '#7dffb6'; ctx.lineWidth = 4*w.life + 1;
     ctx.beginPath(); ctx.arc(W/2, H/2, w.r, 0, 6.3); ctx.stroke();
   }
