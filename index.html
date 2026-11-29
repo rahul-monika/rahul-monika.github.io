@@ -305,27 +305,51 @@ function tickSound(t, hi){
   o.connect(og); og.connect(sfxBus); o.start(t); o.stop(t + .05);
   const lo = src('sine', 90), lg = ac.createGain(); env(lg, t, .35, .002, .14); lo.connect(lg); lg.connect(sfxBus); lo.start(t); lo.stop(t + .16);
 }
-/* Epic loop: D minor – Bb – F – C, string ostinato, drums, braams */
-const ROOTS = [146.83, 116.54, 174.61, 130.81], FIFTH = 1.4983, S = .135;
-function pad(f, t, len){
-  [1, 1.1892, 1.4983].forEach((m, i) => { const mm = (i === 1 && (f === 116.54 || f === 174.61 || f === 130.81)) ? 1.2599 : m;
-    [-7, 7].forEach(c => { const o = src('sawtooth', f*mm), lp = ac.createBiquadFilter(), g = ac.createGain(); o.detune.value = c;
-      lp.type = 'lowpass'; lp.frequency.value = 800; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.02, t + .5); g.gain.linearRampToValueAtTime(0, t + len);
-      o.connect(lp); lp.connect(g); g.connect(musicBus); o.start(t); o.stop(t + len + .05); }); });
+/* Slow heroic theme (original): strings, brass melody, timpani — Dm Bb F C Dm Bb Gm A */
+const B = .86;
+const hz = n => { const m = /^([A-G])(#|b)?(\d)$/.exec(n); return 440 * 2 ** ((12*(+m[3]+1) + {C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) - 69) / 12); };
+const CHORDS = [['D3',0],['Bb2',1],['F3',1],['C3',1],['D3',0],['Bb2',1],['G2',0],['A2',1]];
+const LEAD = ['D4 2,A4 2','G4 1.5,F4 .5,D4 2','C5 2,A4 1,F4 1','G4 3,- 1','D4 2,A4 1.5,Bb4 .5','A4 1,G4 1,F4 2','D5 2,Bb4 1,G4 1','A4 2,C#5 2'].map(b => b.split(',').map(s => s.split(' ')));
+function strings(root, major, t, len){
+  const f = hz(root);
+  [1, major ? 1.2599 : 1.1892, 1.4983, 2].forEach(m => [-8, 8].forEach(c => {
+    const o = src('sawtooth', f*m), lp = ac.createBiquadFilter(), g = ac.createGain(); o.detune.value = c;
+    lp.type = 'lowpass'; lp.frequency.value = 950;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.022, t + 1); g.gain.setValueAtTime(.022, t + len - .6); g.gain.linearRampToValueAtTime(0, t + len);
+    o.connect(lp); lp.connect(g); g.connect(musicBus); o.start(t); o.stop(t + len + .05);
+  }));
+  const b = src('sine', f/2), bg = ac.createGain(); env(bg, t, .22, .3, len); b.connect(bg); bg.connect(musicBus); b.start(t); b.stop(t + len);
 }
-function osti(f, t){
-  const o = src('sawtooth', f), lp = ac.createBiquadFilter(), g = ac.createGain(); lp.type = 'lowpass'; lp.frequency.value = 1400;
-  env(g, t, .075, .004, .16); o.connect(lp); lp.connect(g); g.connect(musicBus); o.start(t); o.stop(t + .2);
+function brass(f, t, dur, v){
+  const lfo = src('sine', 5), lg = ac.createGain(); lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(6, t + dur*.6 + .1); lfo.connect(lg);
+  [[1, -5], [1, 5], [.5, 0]].forEach(([m, c]) => {
+    const o = src('sawtooth', f*m), lp = ac.createBiquadFilter(), g = ac.createGain(); o.detune.value = c; lg.connect(o.detune);
+    lp.type = 'lowpass'; lp.Q.value = 1.5; lp.frequency.setValueAtTime(350, t); lp.frequency.linearRampToValueAtTime(2200, t + .22); lp.frequency.linearRampToValueAtTime(1300, t + dur);
+    const pk = (m < 1 ? .45 : 1) * v;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(pk, t + .14); g.gain.setValueAtTime(pk*.85, t + dur); g.gain.linearRampToValueAtTime(0, t + dur + .45);
+    o.connect(lp); lp.connect(g); g.connect(musicBus); o.start(t); o.stop(t + dur + .5);
+  });
+  lfo.start(t); lfo.stop(t + dur + .5);
 }
-const PAT = [0,0,12,0,7,0,12,0,0,0,12,0,7,12,10,7];
+function timpani(t, v){
+  const o = src('sine', 98), g = ac.createGain(); o.frequency.setValueAtTime(98, t); o.frequency.exponentialRampToValueAtTime(70, t + .6);
+  env(g, t, v, .006, 1.6); o.connect(g); g.connect(musicBus); o.start(t); o.stop(t + 1.7);
+  const n = nz(), lp = ac.createBiquadFilter(), ng = ac.createGain(); lp.type = 'lowpass'; lp.frequency.value = 600;
+  env(ng, t, v*.3, .002, .3); n.connect(lp); lp.connect(ng); ng.connect(musicBus); n.start(t); n.stop(t + .35);
+}
 function schedule(){
-  while (nextT < ac.currentTime + .5) {
-    const bar = Math.floor(step / 16), s = step % 16, r = ROOTS[bar % 4];
-    if (s === 0) { pad(r, nextT, S*16 + .3); if (bar % 4 === 0) braam(nextT, 2.4); }
-    osti(r * 2 ** (PAT[s] / 12), nextT);
-    if (s === 0 || s === 10 || (s === 14 && bar % 2)) boom(nextT, .7);
-    if (s === 4 || s === 12) hit(nextT);
-    nextT += S; step++;
+  while (nextT < ac.currentTime + 1) {
+    const bar = step % 8, cycle = Math.floor(step / 8), t = nextT, [root, maj] = CHORDS[bar];
+    strings(root, maj, t, B*4 + .5);
+    timpani(t, cycle ? .7 : .45);
+    if (cycle) { timpani(t + B*2, .35); if (bar === 7) [2.5, 3, 3.25, 3.5, 3.75].forEach((b, i) => timpani(t + B*b, .3 + i*.08)); }
+    if (bar === 0 && cycle) braam(t, 3.4);
+    let bt = 0;
+    for (const [n, d] of LEAD[bar]) {
+      if (n !== '-') { brass(hz(n), t + bt*B, +d*B - .05, cycle ? .07 : .05); if (cycle % 2) brass(hz(n)*2, t + bt*B, +d*B - .05, .025); }
+      bt += +d;
+    }
+    nextT += B*4; step++;
   }
 }
 function startLoop(){ nextT = ac.currentTime + .05; clearInterval(timer); timer = setInterval(schedule, 120); schedule(); }
