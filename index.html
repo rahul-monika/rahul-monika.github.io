@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rahul & Monika Reception</title>
+<meta name="description" content="Wedding Reception of Rahul & Monika · Saturday, 6th February 2027 · Udaya Resort, West Yakkara, Palakkad">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, formal, celebratory — few hues, fine gold detail, lots of air.
+   IDEA: the printed reception card itself — a sealed envelope that opens into a navy-and-gold card.
+   PICTURE: the envelope with a gold wax seal; then the couple's names in large script under falling petals.
+   COLOUR and TYPE: navy #1A3A5A dominant, white support, gold accent; Great Vibes script, Cormorant Garamond text, Marcellus labels.
+   LAYOUT: one column, full-bleed bands alternating navy and white, each framed with a thin gold double rule like the card. */
+:root{color-scheme:light;--navy:#1A3A5A;--navy2:#132c46;--deep:#0d2136;--gold:#c9a24b;--gold2:#e8cf8a;--gold3:#a8812f;--white:#fffdf8;--ink:#1A3A5A;--muted:#4d6378}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:var(--white);font:18px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+body.locked{overflow:hidden;height:100vh}
+a{color:inherit}
+.gold-text{background:linear-gradient(100deg,var(--gold3),var(--gold2) 35%,var(--gold) 55%,var(--gold2) 75%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* ---------- Envelope screen ---------- */
+#cover{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 30%,#24507a 0%,var(--navy) 45%,var(--deep) 100%);transition:opacity .9s ease,visibility .9s}
+#cover.gone{opacity:0;visibility:hidden}
+.cover-in{display:grid;justify-items:center;gap:28px;padding:24px;text-align:center}
+.cover-in p{margin:0;font-family:Marcellus,serif;color:var(--gold2);font-size:15px;letter-spacing:.04em}
+.env{position:relative;width:min(84vw,360px);aspect-ratio:1.5;cursor:pointer;border:0;padding:0;background:none;perspective:900px;-webkit-tap-highlight-color:transparent}
+.env:focus-visible{outline:2px solid var(--gold2);outline-offset:10px;border-radius:6px}
+.env-back{position:absolute;inset:0;background:linear-gradient(#f7f1e3,#efe5cf);border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.letter{position:absolute;left:7%;right:7%;top:8%;bottom:8%;background:var(--navy);border:1px solid var(--gold);border-radius:3px;display:grid;place-items:center;transition:transform 1s cubic-bezier(.2,.8,.2,1) .55s;z-index:1}
+.letter::before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,162,75,.55)}
+.letter span{font-family:"Great Vibes",cursive;font-size:clamp(28px,8vw,38px);line-height:1}
+.pocket{position:absolute;inset:0;z-index:2;border-radius:6px;overflow:hidden;pointer-events:none}
+.pocket::before,.pocket::after,.pocket i{content:"";position:absolute;inset:0}
+.pocket::before{background:#eadfc6;clip-path:polygon(0 0,52% 54%,0 100%)}
+.pocket::after{background:#e5d8bc;clip-path:polygon(100% 0,48% 54%,100% 100%)}
+.pocket i{background:linear-gradient(#f1e7d0,#e6d8bb);clip-path:polygon(0 100%,50% 46%,100% 100%);filter:drop-shadow(0 -2px 3px rgba(0,0,0,.12))}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:3;transform-origin:top;transition:transform .7s cubic-bezier(.4,0,.2,1),z-index 0s .35s}
+.flap::before{content:"";position:absolute;inset:0;background:linear-gradient(#f3ead6,#e2d3b3);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 4px 4px rgba(0,0,0,.18))}
+.seal{position:absolute;left:50%;top:calc(58% - 34px);width:68px;height:68px;margin-left:-34px;z-index:4;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f3dc9c,#c9a24b 45%,#8e6a22 100%);box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 -3px 6px rgba(0,0,0,.25),inset 0 3px 5px rgba(255,255,255,.45);transition:transform .5s ease,opacity .5s ease;animation:pulse 2.2s ease-in-out infinite}
+.seal::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px dashed rgba(90,62,16,.55)}
+.seal b{font-family:"Great Vibes",cursive;font-weight:400;font-size:26px;color:#5a3e10;text-shadow:0 1px 0 rgba(255,240,200,.6)}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.env.open .seal{animation:none;transform:scale(1.4) rotate(-20deg);opacity:0}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .letter{transform:translateY(-62%)}
+.tap{display:inline-flex;align-items:center;gap:10px;font-family:Marcellus,serif;font-size:16px;color:var(--white);padding:12px 26px;min-height:44px;border:1px solid var(--gold);border-radius:999px;background:rgba(201,162,75,.1);cursor:pointer;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+
+/* ---------- Bands ---------- */
+.band{position:relative;padding:clamp(56px,9vw,96px) max(6vw,18px)}
+.wrap{max-width:720px;margin:0 auto;text-align:center}
+.light{background:var(--white);color:var(--ink)}
+.frame{position:relative;padding:clamp(34px,6vw,56px) clamp(18px,5vw,48px);border:1px solid var(--gold)}
+.frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,75,.5);pointer-events:none}
+.orn{display:block;width:150px;height:18px;margin:0 auto 18px;color:var(--gold)}
+h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(38px,9vw,52px);line-height:1.05;margin:0 0 18px;text-wrap:balance}
+.label{font-family:Marcellus,serif;font-size:14px;letter-spacing:.06em;color:var(--gold3);margin:0 0 6px}
+.navyband .label{color:var(--gold2)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Hero */
+#hero{min-height:100svh;display:grid;place-items:center;padding:72px 18px;background:radial-gradient(110% 70% at 50% 0%,#2a5b88 0%,var(--navy) 50%,var(--deep) 100%);overflow:hidden;text-align:center}
+#hero .wrap{position:relative}
+.ganesh{font-family:Marcellus,serif;font-size:14px;color:var(--gold2);margin:0 0 26px;letter-spacing:.05em}
+.pre{font-style:italic;font-size:19px;margin:0 0 6px;opacity:.9}
+.names{font-family:"Great Vibes",cursive;font-weight:400;line-height:.95;margin:8px 0 10px;font-size:clamp(76px,22vw,150px);display:grid;justify-items:center}
+.names .amp{font-size:.5em;line-height:1;margin:.05em 0;color:var(--white);-webkit-text-fill-color:var(--white);opacity:.9}
+.names>span{display:block;opacity:0;transform:translateY(30px) scale(.96);filter:blur(6px);transition:all 1.4s cubic-bezier(.2,.8,.2,1)}
+.ready .names>span{opacity:1;transform:none;filter:none}
+.ready .names>span:nth-child(2){transition-delay:.35s}.ready .names>span:nth-child(3){transition-delay:.7s}
+.hero-date{font-family:Marcellus,serif;font-size:clamp(17px,4.4vw,22px);margin:22px 0 4px;color:var(--white)}
+.hero-sub{margin:0;font-size:18px;opacity:.85}
+.sparkle{position:absolute;width:14px;height:14px;color:var(--gold2);animation:tw 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:grid;justify-items:center;gap:4px;font-family:Marcellus,serif;font-size:13px;color:var(--gold2);text-decoration:none;opacity:.85}
+.scroll-cue svg{animation:bob 1.8s ease-in-out infinite}
+
+/* Invitation */
+.hosts{font-family:Marcellus,serif;font-size:clamp(19px,4.8vw,23px);margin:0 0 4px;color:var(--navy)}
+.addr{margin:0 0 22px;color:var(--muted);font-size:17px}
+.invite{font-size:clamp(19px,4.6vw,21px);margin:0 0 4px;font-style:italic}
+.who{font-family:"Great Vibes",cursive;font-size:clamp(46px,12vw,64px);line-height:1.1;margin:10px 0 2px;color:var(--navy)}
+.lineage{font-size:16.5px;color:var(--muted);margin:0 auto 6px;max-width:34em}
+.with{font-style:italic;margin:14px 0 0;font-size:20px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:34px 0 0;border-top:1px solid rgba(201,162,75,.6);border-bottom:1px solid rgba(201,162,75,.6)}
+.facts div{padding:18px 8px}
+.facts div+div{border-left:1px solid rgba(201,162,75,.6)}
+.facts b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:18px;color:var(--navy);line-height:1.3}
+.facts small{display:block;font-size:16px;color:var(--muted)}
+
+/* Countdown */
+.navyband{background:var(--navy)}
+.navyband .frame{background:var(--navy2)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.5vw,18px);margin:8px auto 0;max-width:520px}
+.cd div{border:1px solid rgba(201,162,75,.55);border-radius:6px;padding:16px 4px 10px;background:rgba(255,255,255,.03)}
+.cd b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:clamp(30px,9vw,46px);line-height:1;font-variant-numeric:tabular-nums}
+.cd small{display:block;margin-top:8px;font-size:15px;color:var(--gold2)}
+.cd-note{margin:20px 0 0;font-style:italic;opacity:.85}
+
+/* Venue */
+.venue-pic{width:100%;max-width:420px;height:auto;margin:0 auto 18px;display:block}
+.venue-name{font-family:Marcellus,serif;font-size:clamp(24px,6vw,30px);color:var(--navy);margin:0;line-height:1.2}
+.venue-addr{margin:4px 0 4px;color:var(--muted);font-size:18px}
+.venue-time{font-family:Marcellus,serif;margin:0 0 26px;color:var(--navy);white-space:nowrap}
+.btns{display:grid;gap:12px;max-width:420px;margin:0 auto}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 20px;border-radius:999px;font-family:Marcellus,serif;font-size:16px;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--gold3);outline-offset:3px}
+.b-navy{background:var(--navy);color:var(--white);box-shadow:0 8px 20px -10px rgba(26,58,90,.7)}
+.b-gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold3));color:#2a1d05}
+.b-wa{background:#1f7a4d;color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(0,0,0,.5)}
+.phone{margin:16px 0 0;font-size:16px;color:var(--muted)}
+
+/* Sharing */
+.family{list-style:none;padding:0;margin:8px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;max-width:520px}
+.family li{font-size:19px;padding:8px 0;border-bottom:1px solid rgba(201,162,75,.3)}
+.family li:last-child{grid-column:1/-1;border:0}
+
+footer{background:var(--deep);padding:56px 18px 96px;text-align:center}
+footer .script{font-family:"Great Vibes",cursive;font-size:44px;line-height:1.1;margin:0}
+footer p{margin:6px 0;opacity:.85}
+footer a{color:var(--gold2)}
+
+/* Music toggle */
+#music{position:fixed;right:16px;bottom:16px;z-index:45;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:rgba(13,33,54,.85);color:var(--gold2);display:none;place-items:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+#music.show{display:grid}
+#music:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+#music svg{width:22px;height:22px}
+#music .off{display:none}#music[aria-pressed=false] .on{display:none}#music[aria-pressed=false] .off{display:block}
+#music[aria-pressed=true]{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:600px){
+  body{font-size:17px}
+  .facts{grid-template-columns:1fr}
+  .facts div+div{border-left:0;border-top:1px solid rgba(201,162,75,.6)}
+  .family{grid-template-columns:1fr;gap:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="locked">
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- Screen 1: sealed envelope -->
+<div id="cover" role="dialog" aria-label="Wedding reception invitation">
+  <div class="cover-in">
+    <p>You are invited</p>
+    <button class="env" id="env" aria-label="Open the invitation">
+      <span class="env-back"></span>
+      <span class="letter"><span class="gold-text">Rahul &amp; Monika</span></span>
+      <span class="pocket"><i></i></span>
+      <span class="flap"></span>
+      <span class="seal"><b>R&amp;M</b></span>
+    </button>
+    <span class="tap" id="tap" role="button" tabindex="0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.5 5c2 0 3.6 1.1 4.5 2.6C11.9 6.1 13.5 5 15.5 5 19 5 21.1 8.6 19.6 11.9 17.5 16.4 12 21 12 21z" fill="#c9a24b"/></svg>
+      Tap to Open
+    </span>
+  </div>
+</div>
+
+<main>
+<!-- Screen 2: names -->
+<section id="hero">
+  <div class="wrap" id="heroWrap">
+    <p class="ganesh">With the blessings of the Almighty</p>
+    <p class="pre">The Wedding Reception of</p>
+    <h1 class="names"><span class="gold-text">Rahul</span><span class="amp">&amp;</span><span class="gold-text">Monika</span></h1>
+    <p class="hero-date">Saturday · 6th February 2027</p>
+    <p class="hero-sub">Udaya Resort, West Yakkara, Palakkad</p>
+  </div>
+  <a class="scroll-cue" href="#invitation">Scroll
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- Invitation -->
+<section class="band light" id="invitation">
+  <div class="wrap frame reveal">
+    <svg class="orn" viewBox="0 0 150 18" aria-hidden="true"><path d="M0 9h56M94 9h56" stroke="currentColor"/><path d="M75 1l8 8-8 8-8-8z" fill="currentColor"/><circle cx="61" cy="9" r="2" fill="currentColor"/><circle cx="89" cy="9" r="2" fill="currentColor"/></svg>
+    <p class="hosts">Mr. Shajil &amp; Mrs. Reetha Shajil</p>
+    <p class="addr">Valiyakalam, Chimbukad (PO), Kuthannur, Palakkad</p>
+    <p class="invite">Cordially invite your esteemed presence for the Wedding Reception of our son</p>
+    <p class="who">Rahul</p>
+    <p class="lineage">Grand S/O. Bhavadas &amp; Late Rathnakumari &amp; Late Aravindhakshan &amp; Manimeghala</p>
+    <p class="with">with</p>
+    <p class="who">Monika</p>
+    <p class="lineage">D/O. Mr. Johnson &amp; Mrs. Poonam, Bokaro, Jharkhand</p>
+    <div class="facts">
+      <div><small>Date</small><b>Saturday<br>6th Feb 2027</b></div>
+      <div><small>Time</small><b>5.30 pm to<br>8.30 pm</b></div>
+      <div><small>Venue</small><b>Udaya Resort<br>West Yakkara</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- Countdown -->
+<section class="band navyband">
+  <div class="wrap frame reveal">
+    <h2 class="gold-text">Counting the moments</h2>
+    <div class="cd" id="cd" aria-live="polite">
+      <div><b id="d">--</b><small>Days</small></div>
+      <div><b id="h">--</b><small>Hours</small></div>
+      <div><b id="m">--</b><small>Minutes</small></div>
+      <div><b id="s">--</b><small>Seconds</small></div>
+    </div>
+    <p class="cd-note" id="cdNote">until 6th February 2027, 5:30 pm</p>
+  </div>
+</section>
+
+<!-- Venue -->
+<section class="band light" id="venue">
+  <div class="wrap frame reveal">
+    <h2 style="color:var(--navy)">The Venue</h2>
+    <svg class="venue-pic" viewBox="0 0 420 150" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#a8812f"/><stop offset=".5" stop-color="#e8cf8a"/><stop offset="1" stop-color="#a8812f"/></linearGradient></defs>
+      <path d="M20 132h380" stroke="url(#g)" stroke-width="2"/>
+      <g fill="none" stroke="url(#g)" stroke-width="1.6">
+        <path d="M120 132V70l90-42 90 42v62"/><path d="M140 132V78h140v54"/>
+        <path d="M185 132v-30a25 25 0 0 1 50 0v30"/><path d="M150 92h22v18h-22zM248 92h22v18h-22z"/>
+        <path d="M210 28V10"/><path d="M210 10l12 5-12 5"/>
+        <path d="M60 132c0-30 6-52 14-64M74 68c-14 0-26 8-30 18M74 68c12-4 26 2 32 12M74 68c-6-10-20-14-30-10M74 68c4-12 18-18 28-14"/>
+        <path d="M360 132c0-30-6-52-14-64M346 68c14 0 26 8 30 18M346 68c-12-4-26 2-32 12M346 68c6-10 20-14 30-10M346 68c-4-12-18-18-28-14"/>
+      </g>
+    </svg>
+    <p class="label">Wedding Reception</p>
+    <p class="venue-name">Udaya Resort</p>
+    <p class="venue-addr">West Yakkara, Palakkad</p>
+    <p class="venue-time">Sat, 6 Feb 2027 · 5.30 pm – 8.30 pm</p>
+    <div class="btns">
+      <a class="btn b-navy" id="mapBtn" href="https://www.google.com/maps/search/?api=1&amp;query=Udaya%20Resort%2C%20West%20Yakkara%2C%20Palakkad" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        Get Directions on Google Maps</a>
+      <a class="btn b-gold" id="calBtn" target="_blank" rel="noopener" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+        Add to Calendar</a>
+      <a class="btn b-wa" id="waBtn" target="_blank" rel="noopener" href="#">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+        RSVP on WhatsApp</a>
+    </div>
+    <p class="phone">Or call <a href="tel:+919497608222">94976 08222</a></p>
+  </div>
+</section>
+
+<!-- Sharing the happiness -->
+<section class="band navyband">
+  <div class="wrap frame reveal">
+    <h2 class="gold-text">Sharing the Happiness</h2>
+    <ul class="family">
+      <li>Mr. Rathnaj</li><li>Mrs. Sreya Rathnaj</li>
+      <li>Mr. Vijil</li><li>Mrs. Sindhu Vijil</li>
+      <li>Mrs. Bhavyasree</li><li>Mr. Bharath</li>
+      <li>Mr. Girish</li><li>Mrs. Preetha Girish</li>
+      <li>&amp; Ms. Anagha</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p class="script gold-text">Rahul &amp; Monika</p>
+  <p>With love, Mr. Shajil &amp; Mrs. Reetha Shajil</p>
+  <p>PH: <a href="tel:+919497608222">9497608222</a></p>
+</footer>
+</main>
+
+<button id="music" aria-pressed="false" aria-label="Background music">
+  <svg class="on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+</button>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+
+/* Links */
+const waText = encodeURIComponent("Namaste! Happy to confirm we will attend the Wedding Reception of Rahul & Monika on Saturday, 6th February 2027 at Udaya Resort, West Yakkara, Palakkad.\nName: \nNo. of guests: ");
+$('waBtn').href = 'https://wa.me/919497608222?text=' + waText;
+const cal = new URLSearchParams({
+  action:'TEMPLATE',
+  text:'Wedding Reception of Rahul & Monika',
+  dates:'20270206T120000Z/20270206T150000Z',
+  details:'Hosted by Mr. Shajil & Mrs. Reetha Shajil. PH: 9497608222',
+  location:'Udaya Resort, West Yakkara, Palakkad'
+});
+$('calBtn').href = 'https://calendar.google.com/calendar/render?' + cal.toString();
+
+/* Canvas: petals + confetti */
+const cv = $('fx'), ctx = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1;
+function size(){ dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+size(); addEventListener('resize', size);
+const petals = [], bits = [];
+const petalCols = ['#f6d6df','#f1c2cf','#fff3f6','#e8cf8a','#f9e7ec'];
+function newPetal(top){ return {x:Math.random()*W, y:top?-20:Math.random()*H, r:5+Math.random()*7, vy:.4+Math.random()*.9, vx:-.3+Math.random()*.6, a:Math.random()*6.28, va:-.02+Math.random()*.04, sw:Math.random()*6.28, c:petalCols[Math.random()*petalCols.length|0]}; }
+function burst(){
+  const cols = ['#c9a24b','#e8cf8a','#ffffff','#f1c2cf','#d94f70'];
+  for(let i=0;i<160;i++){
+    const ang = Math.random()*Math.PI*2, sp = 4+Math.random()*9;
+    bits.push({x:W/2, y:H*.45, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp-4, r:4+Math.random()*6, a:Math.random()*6.28, va:-.2+Math.random()*.4, life:1, heart:Math.random()<.4, c:cols[Math.random()*cols.length|0]});
+  }
+}
+function heart(x,y,r,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.moveTo(x,y+r*.3); ctx.bezierCurveTo(x,y-r*.3,x-r,y-r*.3,x-r,y+r*.2); ctx.bezierCurveTo(x-r,y+r*.7,x,y+r,x,y+r*1.2); ctx.bezierCurveTo(x,y+r,x+r,y+r*.7,x+r,y+r*.2); ctx.bezierCurveTo(x+r,y-r*.3,x,y-r*.3,x,y+r*.3); ctx.fill(); }
+let petalsOn = false;
+function frame(){
+  ctx.clearRect(0,0,W,H);
+  if(petalsOn){
+    const target = W < 600 ? 22 : 36;
+    while(petals.length < target) petals.push(newPetal(true));
+    for(const p of petals){
+      p.sw += .02; p.x += p.vx + Math.sin(p.sw)*.6; p.y += p.vy; p.a += p.va;
+      if(p.y > H+20 || p.x < -30 || p.x > W+30) Object.assign(p, newPetal(true));
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.globalAlpha=.85; ctx.fillStyle=p.c;
+      ctx.beginPath(); ctx.ellipse(0,0,p.r,p.r*.55,0,0,Math.PI*2); ctx.fill(); ctx.restore();
+    }
+  }
+  for(let i=bits.length-1;i>=0;i--){
+    const b = bits[i]; b.vy += .22; b.vx *= .985; b.x += b.vx; b.y += b.vy; b.a += b.va; b.life -= .008;
+    if(b.life <= 0 || b.y > H+40){ bits.splice(i,1); continue; }
+    ctx.save(); ctx.globalAlpha = Math.max(b.life,0);
+    if(b.heart) heart(b.x,b.y,b.r,b.c);
+    else { ctx.translate(b.x,b.y); ctx.rotate(b.a); ctx.fillStyle=b.c; ctx.fillRect(-b.r/2,-b.r/4,b.r,b.r/2); }
+    ctx.restore();
+  }
+  requestAnimationFrame(frame);
+}
+if(!reduce) requestAnimationFrame(frame);
+
+/* Sparkles around the names */
+const hw = $('heroWrap');
+const star = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>';
+for(let i=0;i<14;i++){
+  const s = document.createElement('span'); s.className='sparkle'; s.innerHTML=star;
+  s.style.left = (Math.random()*100)+'%'; s.style.top = (15+Math.random()*70)+'%';
+  s.style.animationDelay = (Math.random()*2.6)+'s'; const z = 8+Math.random()*12; s.style.width = s.style.height = z+'px';
+  hw.appendChild(s);
+}
+
+/* Open envelope */
+let opened = false;
+function openEnv(){
+  if(opened) return; opened = true;
+  $('env').classList.add('open');
+  if(!reduce) setTimeout(burst, 450);
+  setTimeout(()=>{
+    $('cover').classList.add('gone');
+    document.body.classList.remove('locked');
+    document.body.classList.add('ready');
+    $('music').classList.add('show');
+    petalsOn = !reduce;
+  }, reduce ? 50 : 1700);
+}
+$('env').addEventListener('click', openEnv);
+$('tap').addEventListener('click', openEnv);
+$('tap').addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openEnv(); } });
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* Countdown */
+const target = new Date('2027-02-06T17:30:00+05:30').getTime();
+const pad = n => String(n).padStart(2,'0');
+function tick(){
+  let t = Math.max(0, target - Date.now());
+  if(t === 0){
+    const end = new Date('2027-02-06T20:30:00+05:30').getTime();
+    $('cdNote').textContent = Date.now() < end ? 'The celebration is happening now!' : 'Thank you for celebrating with us';
+  }
+  const d = Math.floor(t/864e5); t -= d*864e5;
+  const h = Math.floor(t/36e5); t -= h*36e5;
+  const m = Math.floor(t/6e4); t -= m*6e4;
+  $('d').textContent = d; $('h').textContent = pad(h); $('m').textContent = pad(m); $('s').textContent = pad(Math.floor(t/1e3));
+}
+tick(); setInterval(tick, 1000);
+
+/* Gentle generated music (Web Audio) */
+let ac = null, master = null, loop = null, playing = false;
+const chords = [[261.63,329.63,392.00,493.88],[220.00,261.63,329.63,392.00],[174.61,220.00,261.63,329.63],[196.00,246.94,293.66,392.00]];
+let step = 0;
+function note(f, t, dur, vol){
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = 'sine'; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t+.04); g.gain.exponentialRampToValueAtTime(.0001, t+dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+.05);
+}
+function bar(){
+  const t = ac.currentTime + .05, c = chords[step % chords.length];
+  note(c[0]/2, t, 3.6, .30);
+  note(c[0], t, 3.2, .12);
+  const order = [0,1,2,3,2,1,2,3];
+  order.forEach((k,i) => note(c[k]*2, t + i*.4, 1.6, .16));
+  step++;
+}
+function startMusic(){
+  if(!ac){
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    master = ac.createGain(); master.gain.value = .0;
+    const dl = ac.createDelay(); dl.delayTime.value = .38;
+    const fb = ac.createGain(); fb.gain.value = .32;
+    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+    const out = ac.createGain(); out.gain.value = 1.6;
+    master.connect(comp); master.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(comp);
+    comp.connect(out); out.connect(ac.destination);
+  }
+  ac.resume();
+  master.gain.cancelScheduledValues(ac.currentTime);
+  master.gain.linearRampToValueAtTime(1, ac.currentTime + 1.2);
+  bar(); loop = setInterval(bar, 3200);
+}
+function stopMusic(){
+  clearInterval(loop);
+  if(ac){ master.gain.cancelScheduledValues(ac.currentTime); master.gain.linearRampToValueAtTime(0, ac.currentTime + .5); }
+}
+$('music').addEventListener('click', () => {
+  try{
+    playing = !playing;
+    playing ? startMusic() : stopMusic();
+  }catch(e){ playing = false; }
+  $('music').setAttribute('aria-pressed', String(playing));
+});
+}
+</script>
+</body>
+</html>
