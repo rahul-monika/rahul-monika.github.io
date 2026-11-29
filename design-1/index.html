@@ -73,8 +73,8 @@ h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(38px,9vw,52
 .pre{font-style:italic;font-size:19px;margin:0 0 6px;opacity:.9}
 .names{font-family:"Great Vibes",cursive;font-weight:400;line-height:.95;margin:8px 0 10px;font-size:clamp(76px,22vw,150px);display:grid;justify-items:center}
 .names .amp{font-size:.5em;line-height:1;margin:.05em 0;color:var(--white);-webkit-text-fill-color:var(--white);opacity:.9}
-.names>span{display:block;opacity:0;transform:translateY(30px) scale(.96);filter:blur(6px);transition:all 1.4s cubic-bezier(.2,.8,.2,1)}
-.ready .names>span{opacity:1;transform:none;filter:none}
+.names>span{display:block;opacity:0;transform:translateY(30px) scale(.96);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.ready .names>span{opacity:1;transform:none}
 .ready .names>span:nth-child(2){transition-delay:.35s}.ready .names>span:nth-child(3){transition-delay:.7s}
 .hero-date{font-family:Marcellus,serif;font-size:clamp(17px,4.4vw,22px);margin:22px 0 4px;color:var(--white)}
 .hero-sub{margin:0;font-size:18px;opacity:.85}
