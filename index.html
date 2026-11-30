@@ -408,7 +408,7 @@ function bar(){
 }
 function startMusic(){
   if(!ac){
-    ac = new (window.AudioContext || window.webkitAudioContext)();
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {} ac = new (window.AudioContext || window.webkitAudioContext)();
     master = ac.createGain(); master.gain.value = .0;
     const dl = ac.createDelay(); dl.delayTime.value = .38;
     const fb = ac.createGain(); fb.gain.value = .32;

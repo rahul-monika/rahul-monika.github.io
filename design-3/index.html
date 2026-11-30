@@ -260,7 +260,7 @@ $('calBtn').href = 'https://calendar.google.com/calendar/render?' + new URLSearc
 /* ---------- Audio engine (all sounds generated live, original) ---------- */
 let ac, bus, musicBus, sfxBus, noise, soundOn = false, timer, nextT = 0, step = 0;
 function initAudio(){
-  ac = new (window.AudioContext || window.webkitAudioContext)();
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {} ac = new (window.AudioContext || window.webkitAudioContext)();
   const comp = ac.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 5;
   const out = ac.createGain(); out.gain.value = 1.4;
   bus = ac.createGain(); musicBus = ac.createGain(); sfxBus = ac.createGain();

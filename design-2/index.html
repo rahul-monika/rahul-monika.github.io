@@ -440,7 +440,7 @@ function schedule(){
 function setMusic(on){
   if (on) {
     if (!ac) {
-      ac = new (window.AudioContext || window.webkitAudioContext)();
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {} ac = new (window.AudioContext || window.webkitAudioContext)();
       const comp = ac.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
       const out = ac.createGain(); out.gain.value = 1.5;
       bus = ac.createGain(); bus.gain.value = 0;
