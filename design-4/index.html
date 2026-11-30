@@ -75,9 +75,9 @@ h2{font-size:clamp(34px,9vw,58px);line-height:1;margin:0 0 24px}
 .ready .sub{animation:fade .6s ease 1s forwards}
 @keyframes fade{to{opacity:1}}
 .car-lane{position:relative;height:clamp(90px,24vw,150px);margin:26px 0 0}
-.car{position:absolute;left:50%;bottom:0;width:min(86vw,520px);transform:translateX(-160vw);filter:drop-shadow(0 14px 10px rgba(0,0,0,.6))}
+.car{position:absolute;left:50%;bottom:0;width:min(86vw,520px);transform:translateX(160vw);filter:drop-shadow(0 14px 10px rgba(0,0,0,.6))}
 .ready .car{animation:drive 1.6s cubic-bezier(.15,.75,.25,1) .2s forwards}
-@keyframes drive{0%{transform:translateX(-160vw)}80%{transform:translateX(-48%)}100%{transform:translateX(-50%)}}
+@keyframes drive{0%{transform:translateX(160vw)}80%{transform:translateX(-52%)}100%{transform:translateX(-50%)}}
 .car .wh{transform-box:fill-box;transform-origin:center;animation:spin .25s linear infinite}
 .ready .car .wh{animation:spin .25s linear 8}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -220,8 +220,8 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   <div class="car-lane" aria-hidden="true">
     <svg class="car" viewBox="0 0 520 130">
       <use href="#carSym"/>
-      <g class="wh"><circle cx="96" cy="100" r="28" fill="#111"/><circle cx="96" cy="100" r="14" fill="#2c2c33"/><path d="M96 86v28M82 100h28" stroke="#e10600" stroke-width="3"/></g>
-      <g class="wh"><circle cx="432" cy="98" r="30" fill="#111"/><circle cx="432" cy="98" r="15" fill="#2c2c33"/><path d="M432 83v30M417 98h30" stroke="#e10600" stroke-width="3"/></g>
+      <g class="wh" style="animation-direction:reverse"><circle cx="96" cy="100" r="28" fill="#111"/><circle cx="96" cy="100" r="14" fill="#2c2c33"/><path d="M96 86v28M82 100h28" stroke="#e10600" stroke-width="3"/></g>
+      <g class="wh" style="animation-direction:reverse"><circle cx="432" cy="98" r="30" fill="#111"/><circle cx="432" cy="98" r="15" fill="#2c2c33"/><path d="M432 83v30M417 98h30" stroke="#e10600" stroke-width="3"/></g>
     </svg>
     <div class="tarmac"></div>
   </div>
