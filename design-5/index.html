@@ -17,7 +17,7 @@
    PICTURE: hanging eucalyptus, a gold chandelier and a long dressed table with cross-back chairs; an olive watercolour arch for the evening.
    COLOUR and TYPE: warm cream dominant, olive green support, antique gold accent; Cormorant SC for headings and names, Cormorant Garamond for text.
    LAYOUT: one centred column, generous air, thin rules and frames, sections fade up as you scroll. */
-:root{color-scheme:light;--cream:#f6f0e6;--paper:#efe7da;--ink:#5d564b;--soft:#8a8173;--olive:#5b6340;--olive2:#4b5335;--gold:#b8955a;--leaf1:#7f9160;--leaf2:#a5b487;--leaf3:#5f7046}
+:root{color-scheme:light;--cream:#f6f0e6;--paper:#efe7da;--ink:#5d564b;--soft:#8a8173;--olive:#7a0b0b;--olive2:#5a0707;--gold:#b8955a;--leaf1:#7f9160;--leaf2:#a5b487;--leaf3:#5f7046}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -117,7 +117,7 @@ h2{font-family:"Cormorant SC",serif;font-weight:400;font-size:clamp(34px,9vw,46p
 .inv{margin:0;font-style:italic;font-size:19px}
 .who{font-family:"Cormorant SC",serif;font-size:clamp(34px,9vw,42px);letter-spacing:.08em;margin:16px 0 2px;line-height:1.1}
 .lin{margin:0 auto;font-size:16px;color:#d9d2bf;max-width:30em;line-height:1.5}
-.with{font-style:italic;margin:12px 0 0;color:#e7c98f}
+.with{font-style:italic;margin:12px 0 0;color:#f1d39a}
 .fam{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}
 .fam li{font-size:19px}
 
@@ -143,12 +143,12 @@ footer .fn{font-family:"Cormorant SC",serif;font-size:34px;letter-spacing:.1em;m
 footer p{margin:4px 0;color:var(--soft)}
 
 /* Music */
-#music{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;width:50px;height:50px;border-radius:50%;border:0;background:rgba(91,99,64,.92);color:#f3eee2;display:none;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(60,55,35,.35)}
+#music{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;width:50px;height:50px;border-radius:50%;border:0;background:rgba(122,11,11,.92);color:#f3eee2;display:none;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(60,55,35,.35)}
 #music.show{display:grid}
 #music svg{width:22px;height:22px}
 #music:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #music .off{display:none}#music[aria-pressed=false] .on{display:none}#music[aria-pressed=false] .off{display:block}
-#music[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(91,99,64,.5);animation:ring 2s ease-out infinite}
+#music[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(122,11,11,.5);animation:ring 2s ease-out infinite}
 @keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
 
 @media(prefers-reduced-motion:reduce){
@@ -174,12 +174,12 @@ footer p{margin:4px 0;color:var(--soft)}
   <div class="flap" aria-hidden="true"><i class="grain"></i></div>
   <button class="seal" id="seal" aria-label="Open the invitation">
     <svg viewBox="0 0 120 120" aria-hidden="true">
-      <defs><radialGradient id="wax" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1ede4"/><stop offset="1" stop-color="#ddd6c8"/></radialGradient></defs>
+      <defs><radialGradient id="wax" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d23a33"/><stop offset=".55" stop-color="#930f0f"/><stop offset="1" stop-color="#5e0606"/></radialGradient></defs>
       <path d="M60 4c9 0 13 5 21 6s14 6 17 13 8 11 9 20-3 13-2 21-4 15-10 20-9 11-18 14-14 1-21 4-15-1-22-5-13-8-17-16-9-12-9-21 4-14 3-22 6-13 12-18 10-9 18-11 11-5 20-5z" fill="url(#wax)"/>
-      <circle cx="60" cy="60" r="38" fill="none" stroke="#d8d1c2" stroke-width="2"/>
-      <circle cx="60" cy="60" r="35" fill="#f3efe7"/>
-      <g fill="none" stroke="#8e8677" stroke-width="1.6" stroke-linecap="round"><path d="M46 80c8-12 14-26 22-40"/><path d="M68 40c2-4 2-7 1-10"/></g>
-      <g fill="#8e8677"><path d="M52 70c-6-1-10-5-11-9 5 0 9 3 11 9z"/><path d="M55 64c5-3 10-2 13 1-4 3-9 3-13-1z"/><path d="M58 58c-6-2-9-6-9-10 5 1 8 4 9 10z"/><path d="M62 51c5-3 9-3 12 0-4 3-8 3-12 0z"/><path d="M64 45c-5-3-6-7-6-11 4 2 6 6 6 11z"/><circle cx="70" cy="30" r="2"/></g>
+      <circle cx="60" cy="60" r="38" fill="none" stroke="#6a0707" stroke-width="2"/>
+      <circle cx="60" cy="60" r="35" fill="#9b1515"/>
+      <g fill="none" stroke="#f0b9ae" stroke-width="1.6" stroke-linecap="round"><path d="M46 80c8-12 14-26 22-40"/><path d="M68 40c2-4 2-7 1-10"/></g>
+      <g fill="#f0b9ae"><path d="M52 70c-6-1-10-5-11-9 5 0 9 3 11 9z"/><path d="M55 64c5-3 10-2 13 1-4 3-9 3-13-1z"/><path d="M58 58c-6-2-9-6-9-10 5 1 8 4 9 10z"/><path d="M62 51c5-3 9-3 12 0-4 3-8 3-12 0z"/><path d="M64 45c-5-3-6-7-6-11 4 2 6 6 6 11z"/><circle cx="70" cy="30" r="2"/></g>
     </svg>
   </button>
   <div class="env-foot">
