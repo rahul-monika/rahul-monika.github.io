@@ -303,6 +303,7 @@ footer p{margin:4px 0;color:var(--soft)}
 </footer>
 </main>
 
+<audio id="bgm" src="music.m4a" loop preload="auto" playsinline></audio>
 <button id="music" aria-pressed="false" aria-label="Background music">
   <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
   <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
@@ -395,19 +396,22 @@ function schedule(){
     if (++ei === bar.length) { ei = 0; bi++; }
   }
 }
+/* Background music: the reel's own audio file, looped */
+const bgm = $('bgm');
 function setMusic(on){
-  if (on) { ac.resume(); bus.gain.cancelScheduledValues(ac.currentTime); bus.gain.linearRampToValueAtTime(1, ac.currentTime + 2); nextT = ac.currentTime + .1; clearInterval(timer); timer = setInterval(schedule, 150); schedule(); }
-  else if (ac) { bus.gain.cancelScheduledValues(ac.currentTime); bus.gain.linearRampToValueAtTime(0, ac.currentTime + .4); clearInterval(timer); }
+  if (on) { const p = bgm.play(); if (p && p.catch) p.catch(() => { playing = false; $('music').setAttribute('aria-pressed', 'false'); }); }
+  else bgm.pause();
   playing = on; $('music').setAttribute('aria-pressed', String(on));
 }
-$('music').addEventListener('click', () => { try { if (!ac) initAudio(); setMusic(!playing); } catch(e) {} });
-document.addEventListener('visibilitychange', () => { if (ac && playing) document.hidden ? ac.suspend() : ac.resume(); });
+$('music').addEventListener('click', () => setMusic(!playing));
+document.addEventListener('visibilitychange', () => { if (playing) document.hidden ? bgm.pause() : bgm.play().catch(() => {}); });
 
 /* ---------- Open the envelope ---------- */
 let opened = false;
 function openEnv(){
   if (opened) return; opened = true;
-  try { initAudio(); paper(); setTimeout(() => { try { setMusic(true); } catch(e) {} }, 1200); } catch(e) {}
+  setMusic(true);
+  try { initAudio(); paper(); } catch(e) {}
   $('env').classList.add('open');
   setTimeout(() => { document.body.classList.remove('locked'); document.body.classList.add('ready'); $('music').classList.add('show'); }, reduce ? 0 : 1500);
 }
