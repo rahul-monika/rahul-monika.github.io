@@ -56,16 +56,14 @@ button,a,input,select{font:inherit;color:inherit;touch-action:manipulation;-webk
   background:radial-gradient(closest-side,rgba(255,210,205,.55),rgba(255,120,120,.18) 55%,transparent 72%);box-shadow:0 0 0 2px rgba(255,200,200,.35) inset,0 0 40px rgba(255,120,120,.35)}
 .couple{position:absolute;left:50%;bottom:0;width:min(100vw,460px);aspect-ratio:820/1106;max-height:60vh;transform:translateX(-50%);opacity:0;transition:opacity 3s ease 1.4s;will-change:opacity}
 @supports (height:1svh){.couple{max-height:60svh}}
-.couple .glow{position:absolute;inset:0;background:radial-gradient(50% 45% at 55% 40%,rgba(255,150,145,.35),transparent 70%)}
+.couple .glow{position:absolute;inset:0;background:radial-gradient(closest-side at 52% 45%,rgba(255,150,145,.3),transparent)}
 .couple .ph{position:absolute;inset:0;
-  -webkit-mask-image:radial-gradient(48% 52% at 52% 42%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%);
-          mask-image:radial-gradient(48% 52% at 52% 42%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%);transform:translateZ(0)}
+  -webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 50%,rgba(0,0,0,.6) 72%,transparent 100%);
+          mask-image:radial-gradient(closest-side at 50% 50%,#000 50%,rgba(0,0,0,.6) 72%,transparent 100%);transform:translateZ(0)}
 .couple img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transform:scale(1.1);transition:transform 7s cubic-bezier(.2,.6,.2,1) 1.4s;will-change:transform}
 .open .couple img{transform:scale(1)}
 .couple .wash{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(112deg,transparent 40%,rgba(255,200,195,.16) 52%,transparent 64%),
-             radial-gradient(70% 40% at 50% 100%,rgba(122,11,11,.55),transparent 70%),
-             linear-gradient(rgba(26,2,6,.35),transparent 30%)}
+  background:radial-gradient(closest-side at 50% 100%,rgba(122,11,11,.5),transparent)}
 #dust{z-index:2}.floor{z-index:2;opacity:.75}
 .open .couple{opacity:1}
 .curtain{position:absolute;top:0;bottom:0;width:51%;z-index:3;transition:transform 3s cubic-bezier(.6,.04,.2,1);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;
