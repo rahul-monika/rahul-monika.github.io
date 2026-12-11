@@ -93,7 +93,7 @@ button,a,input,select{font:inherit;color:inherit;touch-action:manipulation;-webk
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ---------- satin + envelope ---------- */
-.satin{position:relative;overflow:hidden;padding:12vh 18px 14vh;background:#5a060c radial-gradient(120% 60% at 30% 20%,#8d0f18,#3a0307 70%);background-size:100% 100%;transition:background-image .6s}
+.satin{position:relative;overflow:hidden;padding:12vh 18px 14vh;background:radial-gradient(130% 70% at 50% 50%,transparent 40%,rgba(20,0,3,.55)),url(satin.jpg) center/cover #5a060c}
 .satin svg.silk{position:absolute;inset:0;width:100%;height:100%}
 .satin .sheen{position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 40%,rgba(255,170,170,.12) 50%,transparent 60%);animation:sheen 9s ease-in-out infinite;will-change:transform}
 @keyframes sheen{0%,100%{transform:translateX(-25%)}50%{transform:translateX(25%)}}
@@ -519,30 +519,12 @@ function end(){
   document.body.classList.add('shown');
 }
 build(); requestAnimationFrame(draw);
-setTimeout(makeSatin, 400);
 let rt; addEventListener('resize', () => { if (!alive || finishing) return; clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth-W) > 40) { build(); } }, 200); });
 if (reduce) { /* still allow interaction; just shorter */ }
 // if music did not start (blocked), first touch on the page starts it
 document.addEventListener('pointerdown', function once(e){ if (!finishing || e.target.closest('#music')) return; if (!playing && bgm.paused && !bgm.dataset.off) setMusic(true); document.removeEventListener('pointerdown', once); });
 $('music').addEventListener('click', () => { bgm.dataset.off = playing ? '' : '1'; });
 
-
-/* ---------- satin: render the silk once to a bitmap (no live filter = smooth scrolling) ---------- */
-function makeSatin(){
-  const el = document.querySelector('.satin');
-  const w = Math.min(900, Math.max(360, el.clientWidth)), h = Math.min(2200, Math.max(700, el.clientHeight));
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><filter id="silkf" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.0032 0.0075" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 0 0 0 -0.2" result="h"/><feDiffuseLighting in="h" surfaceScale="34" diffuseConstant="1.15" lighting-color="#a80d17" result="d"><feDistantLight azimuth="235" elevation="34"/></feDiffuseLighting><feSpecularLighting in="h" surfaceScale="34" specularConstant="1.1" specularExponent="26" lighting-color="#ff9c9c" result="s"><feDistantLight azimuth="235" elevation="34"/></feSpecularLighting><feComposite in="s" in2="d" operator="arithmetic" k1="0" k2=".75" k3="1" k4="0"/>      </filter></defs><rect width="${w}" height="${h}" filter="url(#silkf)"/></svg>`;
-  const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  const img = new Image();
-  img.onload = () => {
-    try {
-      const c = document.createElement('canvas'); c.width = w; c.height = h;
-      c.getContext('2d').drawImage(img,0,0);
-      c.toBlob(b => { el.style.backgroundImage = 'url(' + URL.createObjectURL(b) + ')'; }, 'image/jpeg', .9);
-    } catch(e) { el.style.backgroundImage = 'url("' + url + '")'; }
-  };
-  img.src = url;
-}
 
 /* ---------- stage dust ---------- */
 const dc = $('dust'), dx = dc.getContext('2d'); let dw, dh, dust = [], stageOn = true, dustOn = false, dLast = 0; const ddpr = Math.min(1.5, dpr);
