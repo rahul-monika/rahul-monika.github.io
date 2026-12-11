@@ -54,15 +54,19 @@ button,a,input,select{font:inherit;color:inherit;touch-action:manipulation;-webk
 #dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .floor{position:absolute;left:50%;bottom:5svh;bottom:5vh;width:min(110vw,560px);aspect-ratio:3.2/1;transform:translateX(-50%);border-radius:50%;
   background:radial-gradient(closest-side,rgba(255,210,205,.55),rgba(255,120,120,.18) 55%,transparent 72%);box-shadow:0 0 0 2px rgba(255,200,200,.35) inset,0 0 40px rgba(255,120,120,.35)}
-.couple{position:absolute;left:50%;bottom:6.5vh;width:min(66vw,300px);aspect-ratio:760/1026;max-height:46vh;transform:translateX(-50%);opacity:0;transition:opacity 2.6s ease 1.4s;will-change:opacity}
-@supports (height:1svh){.couple{bottom:6.5svh;max-height:46svh}}
-.couple .glow{position:absolute;inset:-14% -34%;background:radial-gradient(closest-side,rgba(255,170,165,.42),rgba(255,120,120,.12) 60%,transparent)}
-.couple .ph{position:absolute;inset:0;border-radius:999px 999px 6px 6px;overflow:hidden;
-  -webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent);transform:translateZ(0)}
-.couple img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12);transition:transform 6s cubic-bezier(.2,.6,.2,1) 1.4s;will-change:transform}
+.couple{position:absolute;left:50%;bottom:0;width:min(100vw,460px);aspect-ratio:820/1106;max-height:60vh;transform:translateX(-50%);opacity:0;transition:opacity 3s ease 1.4s;will-change:opacity}
+@supports (height:1svh){.couple{max-height:60svh}}
+.couple .glow{position:absolute;inset:0;background:radial-gradient(50% 45% at 55% 40%,rgba(255,150,145,.35),transparent 70%)}
+.couple .ph{position:absolute;inset:0;
+  -webkit-mask-image:radial-gradient(48% 52% at 52% 42%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%);
+          mask-image:radial-gradient(48% 52% at 52% 42%,#000 38%,rgba(0,0,0,.55) 62%,transparent 100%);transform:translateZ(0)}
+.couple img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transform:scale(1.1);transition:transform 7s cubic-bezier(.2,.6,.2,1) 1.4s;will-change:transform}
 .open .couple img{transform:scale(1)}
-.couple .arch{position:absolute;inset:-7px;border:1px solid rgba(255,205,200,.55);border-bottom:none;border-radius:999px 999px 0 0;
-  -webkit-mask-image:linear-gradient(#000 60%,transparent 88%);mask-image:linear-gradient(#000 60%,transparent 88%)}
+.couple .wash{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 40%,rgba(255,200,195,.16) 52%,transparent 64%),
+             radial-gradient(70% 40% at 50% 100%,rgba(122,11,11,.55),transparent 70%),
+             linear-gradient(rgba(26,2,6,.35),transparent 30%)}
+#dust{z-index:2}.floor{z-index:2;opacity:.75}
 .open .couple{opacity:1}
 .curtain{position:absolute;top:0;bottom:0;width:51%;z-index:3;transition:transform 3s cubic-bezier(.6,.04,.2,1);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   background:
@@ -220,13 +224,13 @@ footer p{font-family:var(--sc);letter-spacing:.3em;font-size:13px;color:var(--bl
 <!-- stage with curtains -->
 <section class="stage" id="stage">
   <div class="beam b1"></div><div class="beam b2"></div>
-  <canvas id="dust"></canvas>
-  <div class="floor"></div>
   <div class="couple">
     <div class="glow" aria-hidden="true"></div>
-    <div class="ph"><img src="couple.jpg" alt="Rahul and Monika" width="760" height="1026" decoding="async"></div>
-    <div class="arch" aria-hidden="true"></div>
+    <div class="ph"><img src="couple.jpg" alt="Rahul and Monika" width="820" height="1106" decoding="async"></div>
+    <div class="wash" aria-hidden="true"></div>
   </div>
+  <div class="floor"></div>
+  <canvas id="dust"></canvas>
   <div class="curtain l"></div><div class="curtain r"></div>
   <div class="htext">
     <p class="tw">Together with their families</p>
