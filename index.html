@@ -136,6 +136,15 @@ footer p{margin:2px 0;color:var(--muted);font-size:13.5px}
 #lb .nx{right:10px;top:50%;margin-top:-23px}
 #lb .ct{position:absolute;top:calc(22px + env(safe-area-inset-top));left:0;right:0;text-align:center;color:#c9c3b5;font-size:13px;letter-spacing:.1em}
 
+/* music */
+#mu{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:var(--green);color:#f1e6cc;display:none;place-items:center;cursor:pointer;box-shadow:0 10px 22px -8px rgba(20,40,30,.55)}
+#mu.show{display:grid}
+#mu svg{width:21px;height:21px}
+#mu .off{display:none}#mu[aria-pressed=false] .on{display:none}#mu[aria-pressed=false] .off{display:block}
+#mu[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(31,58,46,.45);animation:ring 2s ease-out infinite}
+#mu:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -238,6 +247,12 @@ footer p{margin:2px 0;color:var(--muted);font-size:13.5px}
   <p style="margin-top:10px">With love &amp; warm blessings from both families</p>
 </footer>
 
+<audio id="bgm" src="bgm-seal.m4a" loop preload="auto" playsinline></audio>
+<button id="mu" type="button" aria-pressed="false" aria-label="Background music">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+</button>
+
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="ct" id="lbct"></div>
   <img id="lbimg" alt="">
@@ -251,10 +266,23 @@ footer p{margin:2px 0;color:var(--muted);font-size:13.5px}
 {
 const $ = id => document.getElementById(id);
 
+/* ---------- Music: starts when the seal is opened ---------- */
+const bgm = $('bgm'); let playing = false, userMuted = false;
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}
+function setMusic(on){
+  playing = on; $('mu').setAttribute('aria-pressed', String(on));
+  if (on) { const pr = bgm.play(); if (pr && pr.catch) pr.catch(() => { playing = false; $('mu').setAttribute('aria-pressed', 'false'); }); }
+  else bgm.pause();
+}
+$('mu').addEventListener('click', () => { userMuted = playing; setMusic(!playing); });
+document.addEventListener('visibilitychange', () => { if (!playing) return; if (document.hidden) bgm.pause(); else bgm.play().catch(() => {}); });
+
 /* ---------- Seal / Full view ---------- */
 function openSeal(){
   if ($('env').classList.contains('open')) return;
   $('env').classList.add('open');
+  if (!userMuted) setMusic(true);
+  $('mu').classList.add('show');
   setTimeout(() => { $('seal').classList.add('gone'); document.body.classList.remove('sealed'); setView('full'); }, 950);
 }
 function setView(v){
